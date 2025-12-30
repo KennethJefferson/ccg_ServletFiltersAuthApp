@@ -1,0 +1,682 @@
+/*
+ * Servlet Filters Authentication App - Stylesheet
+ * Java Servlets Course - Filter Tutorial Project
+ */
+
+/* ==================== CSS Variables ==================== */
+:root {
+    /* Color Palette */
+    --primary-color: #4361ee;
+    --primary-dark: #3a50c2;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+
+    /* Role Colors */
+    --admin-color: #dc3545;
+    --user-color: #4361ee;
+    --guest-color: #6c757d;
+
+    /* Neutral Colors */
+    --white: #ffffff;
+    --light-gray: #f8f9fa;
+    --gray: #e9ecef;
+    --dark-gray: #495057;
+    --black: #212529;
+
+    /* Typography */
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-mono: 'Consolas', 'Monaco', 'Courier New', monospace;
+
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 50%;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ==================== Reset & Base ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-lg);
+    line-height: 1.6;
+    color: var(--black);
+}
+
+/* ==================== Container ==================== */
+.container {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: var(--spacing-xl);
+    max-width: 800px;
+    width: 100%;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== Headers ==================== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--gray);
+}
+
+h1 {
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+h2 {
+    color: var(--dark-gray);
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-md);
+}
+
+h3 {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+/* ==================== Role Badges ==================== */
+.role-badge {
+    display: inline-block;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-sm);
+    font-weight: bold;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--white);
+}
+
+.role-badge.admin {
+    background-color: var(--admin-color);
+}
+
+.role-badge.user {
+    background-color: var(--user-color);
+}
+
+.role-badge.guest {
+    background-color: var(--guest-color);
+}
+
+/* ==================== Welcome/Index Page ==================== */
+.welcome-container {
+    text-align: center;
+}
+
+.logo {
+    margin-bottom: var(--spacing-lg);
+}
+
+.filter-icon {
+    font-size: 4rem;
+    color: var(--primary-color);
+}
+
+.filter-icon.small {
+    font-size: 2.5rem;
+}
+
+.tagline {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-xl);
+}
+
+.feature-list {
+    list-style: none;
+    text-align: left;
+    margin: var(--spacing-lg) 0;
+}
+
+.feature-list li {
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--gray);
+}
+
+.feature-list li:last-child {
+    border-bottom: none;
+}
+
+/* ==================== Flow Diagram ==================== */
+.flow-diagram {
+    background: var(--light-gray);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    margin: var(--spacing-lg) 0;
+}
+
+.flow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.flow-item {
+    display: flex;
+    align-items: center;
+}
+
+.flow-box {
+    background: var(--white);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--primary-color);
+    font-weight: 500;
+}
+
+.flow-box.highlight {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.flow-arrow {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin: 0 var(--spacing-xs);
+}
+
+/* ==================== Credentials Table ==================== */
+.credentials-box {
+    background: var(--light-gray);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    margin: var(--spacing-lg) 0;
+}
+
+.credentials-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--spacing-md);
+}
+
+.credentials-table th,
+.credentials-table td {
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-align: left;
+    border-bottom: 1px solid var(--gray);
+}
+
+.credentials-table th {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.credentials-table th:first-child {
+    border-radius: var(--radius-sm) 0 0 0;
+}
+
+.credentials-table th:last-child {
+    border-radius: 0 var(--radius-sm) 0 0;
+}
+
+/* ==================== Login Form ==================== */
+.login-container {
+    max-width: 500px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.subtitle {
+    color: var(--secondary-color);
+}
+
+.login-form {
+    margin-bottom: var(--spacing-xl);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+    color: var(--dark-gray);
+}
+
+.form-group input {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 2px solid var(--gray);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+.hint {
+    font-size: 0.8rem;
+    color: var(--secondary-color);
+    margin-top: var(--spacing-xs);
+    display: block;
+}
+
+.form-actions {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+/* ==================== Buttons ==================== */
+.btn {
+    display: inline-block;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background: var(--gray);
+    color: var(--dark-gray);
+}
+
+.btn-secondary:hover {
+    background: var(--secondary-color);
+    color: var(--white);
+}
+
+.btn-logout {
+    background: var(--danger-color);
+    color: var(--white);
+}
+
+.btn-logout:hover {
+    background: #c82333;
+}
+
+.actions {
+    margin-top: var(--spacing-xl);
+    display: flex;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ==================== Info Boxes ==================== */
+.info-box,
+.login-info,
+.filter-info {
+    background: var(--light-gray);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    margin: var(--spacing-lg) 0;
+}
+
+.info-box ol,
+.login-info ol {
+    padding-left: var(--spacing-xl);
+}
+
+.info-box li,
+.login-info li {
+    margin-bottom: var(--spacing-sm);
+}
+
+/* ==================== Code Blocks ==================== */
+.filter-code {
+    margin-top: var(--spacing-lg);
+}
+
+.filter-code pre {
+    background: var(--black);
+    color: #f8f8f2;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+code {
+    font-family: var(--font-mono);
+    background: var(--gray);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+}
+
+/* ==================== Dashboard Styles ==================== */
+.welcome-box {
+    background: linear-gradient(135deg, var(--primary-color), #764ba2);
+    color: var(--white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+.welcome-box h2 {
+    color: var(--white);
+}
+
+.admin-menu ul,
+.user-menu ul {
+    list-style: none;
+}
+
+.admin-menu li,
+.user-menu li {
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--gray);
+}
+
+.admin-menu a,
+.user-menu a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.admin-menu a:hover,
+.user-menu a:hover {
+    text-decoration: underline;
+}
+
+/* ==================== Admin Panel ==================== */
+.session-info table {
+    width: 100%;
+    margin-top: var(--spacing-md);
+}
+
+.session-info td {
+    padding: var(--spacing-sm);
+    border-bottom: 1px solid var(--gray);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.feature-card {
+    background: var(--white);
+    border: 1px solid var(--gray);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.feature-card h4 {
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* ==================== User Profile ==================== */
+.profile-card {
+    background: linear-gradient(135deg, var(--primary-color), #764ba2);
+    color: var(--white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-md);
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    background: var(--white);
+    color: var(--primary-color);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 0 auto var(--spacing-md);
+}
+
+.access-list {
+    list-style: none;
+}
+
+.access-list li {
+    padding: var(--spacing-sm);
+    margin-bottom: var(--spacing-xs);
+    border-radius: var(--radius-sm);
+}
+
+.access-list .allowed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.access-list .allowed::before {
+    content: "✓ ";
+}
+
+.access-list .denied {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.access-list .denied::before {
+    content: "✗ ";
+}
+
+/* ==================== Error/Warning Containers ==================== */
+.error-container,
+.warning-container {
+    text-align: center;
+}
+
+.error-container {
+    border: 2px solid var(--danger-color);
+}
+
+.warning-container {
+    border: 2px solid var(--warning-color);
+}
+
+.error-message {
+    color: var(--danger-color);
+    font-weight: 600;
+    margin: var(--spacing-md) 0;
+}
+
+.warning-message {
+    color: #856404;
+    font-weight: 600;
+    margin: var(--spacing-md) 0;
+}
+
+/* ==================== Logout Page ==================== */
+.logout-container {
+    text-align: center;
+}
+
+.logout-icon {
+    font-size: 4rem;
+    color: var(--success-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.redirect-notice {
+    color: var(--secondary-color);
+    font-style: italic;
+    margin-top: var(--spacing-lg);
+}
+
+/* ==================== Error Page ==================== */
+.error-page {
+    text-align: center;
+}
+
+.error-icon {
+    font-size: 4rem;
+    color: var(--warning-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.error-details {
+    background: var(--light-gray);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    margin: var(--spacing-lg) 0;
+    text-align: left;
+}
+
+.error-details ul {
+    padding-left: var(--spacing-xl);
+}
+
+/* ==================== Links ==================== */
+.back-link {
+    margin-top: var(--spacing-xl);
+    text-align: center;
+}
+
+.back-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.back-link a:hover {
+    text-decoration: underline;
+}
+
+.course-info {
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--gray);
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* ==================== Restricted Access Notice ==================== */
+.restricted {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    margin: var(--spacing-lg) 0;
+}
+
+.restricted h3 {
+    color: #856404;
+}
+
+.restricted a {
+    color: var(--primary-color);
+}
+
+/* ==================== Responsive Design ==================== */
+@media (max-width: 600px) {
+    body {
+        padding: var(--spacing-md);
+    }
+
+    .container {
+        padding: var(--spacing-lg);
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .flow {
+        flex-direction: column;
+    }
+
+    .flow-arrow {
+        transform: rotate(90deg);
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .role-badge {
+        margin-top: var(--spacing-sm);
+    }
+}

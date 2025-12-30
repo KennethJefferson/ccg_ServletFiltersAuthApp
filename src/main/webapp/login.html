@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Servlet Filters Auth</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container login-container">
+        <div class="login-header">
+            <div class="filter-icon small">&#128274;</div>
+            <h1>User Login</h1>
+            <p class="subtitle">Authentication via Servlet Filter</p>
+        </div>
+
+        <!--
+            Login Form
+            ==========
+            Action: loginCheck (matches the filter URL pattern in web.xml)
+            Method: POST (form data sent in request body)
+
+            Flow:
+            1. User submits form
+            2. Request goes to /loginCheck
+            3. LoginFilter intercepts (pre-processing)
+            4. If valid, filter passes to LoginCheckServlet
+            5. Servlet displays role-appropriate dashboard
+        -->
+        <form action="loginCheck" method="post" class="login-form">
+
+            <div class="form-group">
+                <label for="uname">Username</label>
+                <input type="text"
+                       id="uname"
+                       name="uname"
+                       placeholder="Enter username"
+                       required
+                       autocomplete="username">
+                <span class="hint">Try: admin, user, or guest</span>
+            </div>
+
+            <div class="form-group">
+                <label for="pass">Password</label>
+                <input type="password"
+                       id="pass"
+                       name="pass"
+                       placeholder="Enter password"
+                       required
+                       autocomplete="current-password">
+                <span class="hint">Passwords: admin123, user123, guest123</span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Login</button>
+                <button type="reset" class="btn btn-secondary">Clear</button>
+            </div>
+
+        </form>
+
+        <div class="login-info">
+            <h3>How This Works</h3>
+            <div class="info-content">
+                <p>When you click <strong>Login</strong>:</p>
+                <ol>
+                    <li>Form submits to <code>/loginCheck</code></li>
+                    <li><strong>LoginFilter</strong> intercepts the request</li>
+                    <li>Filter validates your credentials</li>
+                    <li>If valid: <code>chain.doFilter()</code> passes to servlet</li>
+                    <li>If invalid: Filter redirects back here with error</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="filter-code">
+            <h4>Filter Configuration (web.xml)</h4>
+            <pre><code>&lt;filter&gt;
+  &lt;filter-name&gt;LoginFilter&lt;/filter-name&gt;
+  &lt;filter-class&gt;com.tutorial.servlets.LoginFilter&lt;/filter-class&gt;
+&lt;/filter&gt;
+
+&lt;filter-mapping&gt;
+  &lt;filter-name&gt;LoginFilter&lt;/filter-name&gt;
+  &lt;url-pattern&gt;/loginCheck&lt;/url-pattern&gt;
+&lt;/filter-mapping&gt;</code></pre>
+        </div>
+
+        <div class="back-link">
+            <a href="index.html">&larr; Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

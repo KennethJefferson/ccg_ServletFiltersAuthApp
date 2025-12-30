@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servlet Filters Authentication App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container welcome-container">
+        <div class="logo">
+            <div class="filter-icon">&#9881;</div>
+        </div>
+
+        <h1>Servlet Filters Authentication</h1>
+
+        <p class="tagline">Learn how Servlet Filters provide pre-processing and post-processing for HTTP requests</p>
+
+        <div class="info-section">
+            <h2>What You'll Learn</h2>
+            <ul class="feature-list">
+                <li>
+                    <strong>Pre-Processing:</strong>
+                    Filters intercept requests BEFORE they reach the servlet
+                </li>
+                <li>
+                    <strong>Post-Processing:</strong>
+                    Filters can act on responses AFTER servlet execution
+                </li>
+                <li>
+                    <strong>FilterChain:</strong>
+                    Pass requests through multiple filters to the target servlet
+                </li>
+                <li>
+                    <strong>Role-Based Access:</strong>
+                    Filters check user roles and redirect accordingly
+                </li>
+            </ul>
+        </div>
+
+        <div class="flow-diagram">
+            <h3>Application Flow</h3>
+            <div class="flow">
+                <div class="flow-item">
+                    <div class="flow-box">Login Form</div>
+                    <div class="flow-arrow">&#8594;</div>
+                </div>
+                <div class="flow-item">
+                    <div class="flow-box highlight">LoginFilter</div>
+                    <div class="flow-arrow">&#8594;</div>
+                </div>
+                <div class="flow-item">
+                    <div class="flow-box">Servlet</div>
+                    <div class="flow-arrow">&#8594;</div>
+                </div>
+                <div class="flow-item">
+                    <div class="flow-box">Dashboard</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="credentials-box">
+            <h3>Test Credentials</h3>
+            <table class="credentials-table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Password</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="admin-row">
+                        <td>admin</td>
+                        <td>admin123</td>
+                        <td><span class="role-badge admin">Admin</span></td>
+                    </tr>
+                    <tr class="user-row">
+                        <td>user</td>
+                        <td>user123</td>
+                        <td><span class="role-badge user">User</span></td>
+                    </tr>
+                    <tr class="guest-row">
+                        <td>guest</td>
+                        <td>guest123</td>
+                        <td><span class="role-badge guest">Guest</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="actions">
+            <a href="login.html" class="btn btn-primary">Go to Login</a>
+        </div>
+
+        <div class="course-info">
+            <p>Java Servlets Course - Servlet Filters Tutorial (Parts 1-3)</p>
+        </div>
+    </div>
+</body>
+</html>
